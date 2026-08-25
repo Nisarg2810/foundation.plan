@@ -595,7 +595,7 @@
       },
       {
         "goal": "5. Drive pipeline with AI tools & automation",
-        "section": "Section 7 (Pipeline & AI), Section 5 (Magazine distribution)"
+        "section": "Section 5 (Magazine distribution)"
       }
     ]
   },
@@ -1707,13 +1707,10 @@ function renderNav() {
 }
 
 // ===== Visitor notification tracking (EmailJS) =====
-// const EMAILJS_PUBLIC_KEY = "QX_zYoZlN7ibZXYNv";
-// const EMAILJS_SERVICE_ID = "nisargmehta2810";
-// const EMAILJS_TEMPLATE_ID = "template_wa24pe8";
+const EMAILJS_PUBLIC_KEY = "QX_zYoZlN7ibZXYNv";
+const EMAILJS_SERVICE_ID = "nisargmehta2810";
+const EMAILJS_TEMPLATE_ID = "template_wa24pe8";
 
-const EMAILJS_PUBLIC_KEY = "";
-const EMAILJS_SERVICE_ID = "";
-const EMAILJS_TEMPLATE_ID = "";
 
 
 (function initEmailJS() {
@@ -2097,7 +2094,7 @@ function renderWeekCard(week) {
     <div class="info-card accent" style="--sec-color:#8B6BE0; margin-bottom:14px;">
       <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
         <div style="font-size:14px; font-weight:800;">Week ${week.num}: ${esc(week.theme)}</div>
-        <div style="font-size:11px; font-weight:700; color:#8B6BE0; background:color-mix(in srgb, #8B6BE0 10%, white); padding:3px 10px; border-radius:999px;">${esc(week.dateLabel)}</div>
+        <!-- <div style="font-size:11px; font-weight:700; color:#8B6BE0; background:color-mix(in srgb, #8B6BE0 10%, white); padding:3px 10px; border-radius:999px;">${esc(week.dateLabel)}</div> -->
       </div>
       ${nl2p(week.body)}
       <div class="editable-tag" style="margin-top:10px;">Ships / Deliverables This Week</div>
