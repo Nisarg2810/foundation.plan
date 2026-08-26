@@ -1732,6 +1732,32 @@ function sendNotification(eventType, extra) {
     referrer: document.referrer || 'Direct / no referrer',
     ...extra,
   };
+  // Combined, human-readable line so the key detail (what happened, where,
+  // and when) always shows up even if the email template only prints one
+  // or two merge fields.
+  const whatHappened = extra && extra.button_clicked
+    ? `clicked "${extra.button_clicked}"`
+    : `opened "${baseParams.page_title}"`;
+  baseParams.summary = `${eventType}: ${whatHappened} on ${baseParams.page_url} at ${baseParams.visit_time} (${baseParams.timezone}).`;
+
+  // Alias the same values under several common merge-tag names. Your
+  // EmailJS template (edited on emailjs.com, not in this file) must use
+  // whichever tag name it expects — e.g. {{time}}, {{page}}, {{button}} —
+  // and if that name doesn't match a key here, EmailJS silently blanks it.
+  // Sending every common alias means the template will pick up a match
+  // no matter which one it was written with.
+  baseParams.time = baseParams.visit_time;
+  baseParams.date = baseParams.visit_time;
+  baseParams.timestamp = baseParams.visit_time;
+  baseParams.page = baseParams.page_url;
+  baseParams.url = baseParams.page_url;
+  baseParams.link = baseParams.page_url;
+  baseParams.button = extra && extra.button_clicked ? extra.button_clicked : '';
+  baseParams.button_name = extra && extra.button_clicked ? extra.button_clicked : '';
+  baseParams.clicked = extra && extra.button_clicked ? extra.button_clicked : '';
+  baseParams.section = extra && extra.button_clicked ? extra.button_clicked : '';
+  baseParams.message = baseParams.summary;
+
   emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, baseParams)
     .catch(err => console.error('EmailJS notification failed:', err));
 }
